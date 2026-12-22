@@ -212,8 +212,10 @@ def _panel_light(ax, prof, mats, scheme, tgt, check):
 
 
 def plot_design(materials: Sequence[Material], target=None, scheme: str = "S-scheme",
-                fig: Optional[Figure] = None) -> Figure:
-    """Three-panel diagram for 2..N materials listed RP first, OP last."""
+                fig: Optional[Figure] = None, check=None) -> Figure:
+    """Three-panel diagram for 2..N materials listed RP first, OP last.
+
+    ``check`` is the verdict to print on the third panel; by default the bands and redox levels are tested here."""
     mats = list(materials)
     if len(mats) == 2 and mats[0].cb_ev < mats[1].cb_ev:
         mats.reverse()
@@ -227,15 +229,15 @@ def plot_design(materials: Sequence[Material], target=None, scheme: str = "S-sch
     log.addFilter(flt)                                                         # cosmetic 'weight bold not found' note of a fallback glyph font
     try:
         with rc_context({"font.weight": "bold", "axes.labelweight": "bold", "axes.titleweight": "bold"}):
-            return _plot_design(mats, tgt, scheme, fig)
+            return _plot_design(mats, tgt, scheme, fig, check)
     finally:
         log.removeFilter(flt)
 
 
-def _plot_design(mats, tgt, scheme, fig):
+def _plot_design(mats, tgt, scheme, fig, check=None):
     n = len(mats)
     axes = fig.subplots(1, 3, gridspec_kw=dict(width_ratios=[0.35 * n + 0.75, 1.1, 1.1]))
-    chk = check_chain(mats, tgt, scheme, require_mechanism=False) if tgt else None
+    chk = check or (check_chain(mats, tgt, scheme, require_mechanism=False) if tgt else None)
     if chk is None:
         from .screening import ChainCheck
         chk = ChainCheck(True)

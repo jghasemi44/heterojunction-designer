@@ -26,7 +26,8 @@ Fermi levels.
   gaps using ChemDataExtractor*, Scientific Data 9, 193 (2022), https://doi.org/10.1038/s41597-022-01294-6.
 * Reported heterojunction pairs: mined from abstracts in OpenAlex; each row of the Benchmark page links to a paper.
 
-The desktop program has more: your own materials, doping and vacancy analysis, XRD / XPS simulation and literature search.
+The desktop program has more: screening of all pairs for a reaction, a saved materials database, doping and vacancy analysis,
+XRD / XPS simulation and literature search.
 """)
 if IN_BROWSER:
     st.caption("Calculations run in your browser; nothing you choose is sent to a server by this app.")

@@ -322,7 +322,21 @@ def _bending_text(it: Interface) -> str:
     return s
 
 
-def _stage_text(scheme: str, h: Material, l: Material, it: Interface) -> str:
+def open_type2_path(mats: Sequence[Material], itfs: Sequence[Interface]) -> List[str]:
+    """Junctions of an S-scheme at which this model shows no field that would block the Type-II path, with the reason."""
+    return [f"{mats[k].formula} | {mats[k + 1].formula}: " + (
+                "the Fermi levels are too close to fix the direction of the field" if i.mechanism == "ambiguous"
+                else "the field points the other way" if i.donor is not mats[k]
+                else f"the bands bend only {i.bend_total:.2f} eV")
+            for k, i in enumerate(itfs)
+            if i.mechanism == "ambiguous" or i.donor is not mats[k] or i.extent_class in ("none", "weak")]
+
+
+def _stage_text(scheme: str, h: Material, l: Material, it: Interface, shown: bool = True) -> str:
+    if scheme == "S-scheme" and not shown:
+        return (f"an S-scheme needs the weak carriers, {l.formula} CB electrons ({l.cb_rhe:+.2f} V) and {h.formula} VB holes ({h.vb_rhe:+.2f} V), "
+                "to recombine at the interface, but this model shows no field that drives them there (see 3b). If they do, the strong "
+                f"carriers stay: {h.formula} electrons at {h.cb_rhe:+.2f} V and {l.formula} holes at {l.vb_rhe:+.2f} V.")
     if scheme == "S-scheme":
         return (f"{l.formula} CB electrons ({l.cb_rhe:+.2f} V) and {h.formula} VB holes ({h.vb_rhe:+.2f} V) are the weak carriers; the internal field and "
                 f"the band bending drive them to the interface where they recombine. The strong carriers stay: {h.formula} electrons at {h.cb_rhe:+.2f} V "
@@ -357,6 +371,9 @@ def pathway_report(materials: Sequence[Material], target, scheme: str = "S-schem
                "Z-scheme": "Z-scheme with a redox mediator: weak carriers recombine through the mediator, strong ones survive"}[scheme]
     if scheme == "S-scheme" and n > 2:
         pathway = f"{n - 1}-fold S-scheme staircase " + " -> ".join(names)
+    open_at = open_type2_path(mats, itfs) if scheme == "S-scheme" else []
+    if open_at:
+        pathway = "S-scheme (step-scheme), not shown by this model: see step 3b"
     rep = MechanismReport(mats, tgt, scheme, ph, pathway, chk.valid, list(chk.reasons), interfaces=itfs, mediators=list(chk.mediators))
     e_i, h_i = (n - 1, 0) if scheme == "Type-II" else (0, n - 1)
     rep.electron_in, rep.hole_in = e_i, h_i
@@ -391,12 +408,12 @@ def pathway_report(materials: Sequence[Material], target, scheme: str = "S-schem
         note = ""
         if it.fermi_estimated:
             st = "warn"
-        if scheme == "S-scheme" and it.donor is not h:
+        if it.mechanism == "ambiguous":
+            st, note = "warn", " |dEf| < 0.10 eV: the Fermi levels cannot decide the mechanism."
+        elif scheme == "S-scheme" and it.donor is not h:
             st, note = "fail", f" The field points the other way: it would favour the Type-II path, not the S-scheme (E_F of {h.formula} should lie >= 0.10 eV above {l.formula})."
         elif scheme == "Type-II" and it.donor is not l:
             st, note = "warn", " The Fermi ordering favours an S-scheme, so the field would block the Type-II path."
-        elif it.mechanism == "ambiguous":
-            st, note = "warn", " |dEf| < 0.10 eV: the Fermi levels cannot decide the mechanism."
         elif scheme == "S-scheme" and it.extent_class in ("none", "weak"):
             st, note = "warn", f" The realised bending ({it.bend_total:.2f} eV) is below ~4 kT: the field is weak, so the S-scheme rests mainly on the band offsets."
         S.append(Step(f"2.{k}" if n > 2 else "2", "Contact in the dark (band bending, internal field)", _bending_text(it) + note, st))
@@ -404,14 +421,21 @@ def pathway_report(materials: Sequence[Material], target, scheme: str = "S-schem
     # ---- 3. interface path under light
     for k, it in enumerate(itfs, 1):
         h, l = mats[k - 1], mats[k]
-        S.append(Step(f"3.{k}" if n > 2 else "3", "Carrier path under light (interface)", _stage_text(scheme, h, l, it), "info"))
+        shown = not any(o.startswith(f"{h.formula} | {l.formula}:") for o in open_at)
+        S.append(Step(f"3.{k}" if n > 2 else "3", "Carrier path under light (interface)",
+                      _stage_text(scheme, h, l, it, shown), "info" if shown else "warn"))
     if scheme == "S-scheme":
         it0 = itfs[0]
-        S.append(Step("3b", "Why the Type-II path is blocked",
-                      f"for the RP electrons to slide into the lower CB they would have to climb the realised donor bending of {it0.bend_donor:.2f} eV "
-                      f"and the field of {it0.e_field_v_per_nm:.4f} V/nm pushes them away from the interface; the same holds for the OP holes. "
-                      "This is what separates the S-scheme from the Type-II junction with the same band offsets. The dark charge transfer of the contact "
-                      "is not the photo-generated path: the field is partly screened under light.", "info"))
+        if open_at:
+            S.append(Step("3b", "Is the Type-II path blocked?",
+                          "not shown by this model (" + "; ".join(open_at) + "). Without a field that opposes it, the photo-generated "
+                          "carriers can follow the Type-II path of the same band offsets.", "warn"))
+        else:
+            S.append(Step("3b", "Why the Type-II path is blocked",
+                          f"for the RP electrons to slide into the lower CB they would have to climb the realised donor bending of {it0.bend_donor:.2f} eV "
+                          f"and the field of {it0.e_field_v_per_nm:.4f} V/nm pushes them away from the interface; the same holds for the OP holes. "
+                          "This is what separates the S-scheme from the Type-II junction with the same band offsets. The dark charge transfer of the contact "
+                          "is not the photo-generated path: the field is partly screened under light.", "info"))
     if scheme == "Z-scheme":
         S.append(Step("3b", "Mediator", ("candidates between CB(L) and VB(H): " + ", ".join(chk.mediators)) if chk.mediators
                       else "no tabulated mediator lies between CB(L) and VB(H): choose one by its potential or use a direct (solid) contact, which behaves like an S-scheme without the field argument.",
@@ -516,7 +540,9 @@ def pathway_report(materials: Sequence[Material], target, scheme: str = "S-schem
         want = [(i.donor is mats[k]) if scheme == "S-scheme" else (i.donor is mats[k + 1]) for k, i in enumerate(itfs)]
         step = min(abs(i.delta_ef) for i in itfs)
         s2 = float(np.clip(step / 0.30, 0, 1)) if all(want) else 0.0
-        b2 = f"smallest Fermi step {step:.2f} eV " + ("in the right order" if all(want) else "in the WRONG order for this scheme")
+        order = ("too small to decide the order" if any(i.mechanism == "ambiguous" for i in itfs)
+                 else "in the right order" if all(want) else "in the WRONG order for this scheme")
+        b2 = f"smallest Fermi step {step:.2f} eV " + order
         if any(i.fermi_estimated for i in itfs):
             s2 *= 0.6
             b2 += " (guessed E_F: x0.6)"

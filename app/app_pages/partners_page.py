@@ -106,6 +106,12 @@ with ranking:
         if not picked:
             st.caption(f"Showing {'the design you selected last' if len(kept) else 'the first design'}. "
                        "Select a row in the table to see another.")
+        if st.button("Check this design in detail", icon=":material/science:",
+                     help="Trust report, mechanism and protocol, and you can enter your measured values."):
+            for slot, name in zip(("m1", "m2", "m3"), members + ["(none)"]):
+                st.session_state[slot] = name
+            st.session_state["d_reaction"], st.session_state["mech"] = tname, row["Scheme"]
+            st.switch_page("app_pages/design_page.py")
         st.code(P.explain(db, members, tname, weights), language=None, wrap_lines=True)
         figure = plot_design([db[n] for n in members], resolve_target(tname), row["Scheme"])
         st.pyplot(figure, alt=f"Band diagram of {row['Design']} as a {row['Scheme']}")
