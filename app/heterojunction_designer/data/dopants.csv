@@ -1,0 +1,53 @@
+dopant,kind,charge,gap_effect,vb_up_ev,typical_at_pct,max_at_pct,precursor,toxicity,cost,note,recomb_role,recomb_limit_at_pct,recomb_note
+Nb,cation,5,none,0,0.5-3,5,NbCl5 / Nb(OEt)5 / niobium oxalate,1,3,shallow donor in Ti4+ / Sn4+ / Zn2+ / Fe3+ oxides; raises E_F; improves conductivity,carrier,5,"shallow donor; raises n and the band-bending field; pair with an anion acceptor (N, C) to passivate it"
+Ta,cation,5,none,0,0.5-3,5,TaCl5 / Ta(OEt)5,1,4,donor like Nb; also stabilises Ti3+ against oxidation,carrier,5,shallow donor like Nb; stabilises Ti3+ / reduced states
+W,cation,6,none,0,0.5-3,4,Na2WO4 / WCl6 / (NH4)6H2W12O40,1,2,strong donor on Ti4+ / Fe3+ / Bi3+ sites; may lower CB slightly,carrier,4,shallow donor; W6+ also passivates N/C acceptor states (charge-compensated co-doping)
+Mo,cation,6,midgap,0,0.5-3,4,(NH4)6Mo7O24 / MoCl5,1,2,donor; visible response through Mo-4d states,shallow trap,2,"Mo6+/Mo5+ electron trap; separates charge at low loading, mid-gap recombination centre above the limit"
+Sb,cation,5,none,0,0.5-3,5,SbCl5 / Sb(OEt)3 (oxidised),3,2,donor on Sn4+ / Ti4+ (ATO-type conductivity),carrier,5,shallow donor (ATO-type conductivity)
+V,cation,5,midgap,0,0.5-2,3,NH4VO3 / VOSO4,4,2,donor with mid-gap states; recombination centres above ~2 at%,shallow trap,1,V5+/V4+ trap; deep mid-gap states: centre above ~1 at.%
+Sn,cation,4,none,0,1-5,10,SnCl4 / SnCl2,1,2,donor on Fe3+ / Bi3+ / In3+ / Zn2+ sites (Sn:Fe2O3 is a classic n-type route),carrier,10,donor on 3+ sites; low-loss conductivity
+Ti,cation,4,none,0,1-5,10,Ti(OBu)4 / TiCl4,1,1,donor on Fe3+ / Bi3+ / In3+ sites; isovalent on Zr / Sn,carrier,10,donor on 3+ sites
+Zr,cation,4,widen,0,1-5,10,ZrOCl2 / Zr(OPr)4,1,2,isovalent on Ti4+ / Sn4+ (raises CB slightly); donor on Zn2+ / In3+,none,10,isovalent: no carrier effect; can lower the defect density
+Hf,cation,4,widen,0,1-5,10,HfCl4,1,4,isovalent on Ti4+ (raises CB); donor on 2+/3+ sites,none,10,isovalent: no carrier effect
+Ce,cation,4,midgap,0,0.5-3,5,Ce(NO3)3,2,3,Ce3+/Ce4+ redox shuttle; extends absorption through 4f states,redox shuttle,3,Ce4+/Ce3+ stores electrons and hands them to O2 / the co-catalyst; centre above ~3 at.%
+Si,cation,4,none,0,1-3,5,TEOS,1,1,small donor on Fe3+ / Ti4+ sites; improves thermal stability,carrier,5,small donor; stabilises the lattice
+Ge,cation,4,none,0,1-3,5,GeCl4,1,4,donor on 2+/3+ sites; isovalent on Ti4+ / Sn4+,carrier,5,donor on 2+/3+ sites
+Al,cation,3,none,0,0.5-3,5,Al(NO3)3 / AlCl3,1,1,donor on Zn2+ / Sn4+(acceptor); AZO-type n-type route for ZnO,carrier,5,donor on 2+ sites (AZO-type); acceptor on 4+ sites
+Ga,cation,3,none,0,0.5-3,5,Ga(NO3)3,1,4,donor on Zn2+ sites (n-type ZnO); isovalent on Fe3+ / In3+,carrier,5,donor on 2+ sites
+In,cation,3,none,0,0.5-3,5,In(NO3)3,2,4,donor on Zn2+ / Sn4+(acceptor); costly,carrier,5,donor on 2+ sites
+Sc,cation,3,none,0,0.5-3,5,Sc(NO3)3,1,4,acceptor on Ti4+ / Sn4+; isovalent on Fe3+,carrier,5,acceptor on 4+ sites
+Y,cation,3,none,0,0.5-3,5,Y(NO3)3,1,3,acceptor on Ti4+ / Zr4+ / Sn4+; donor on Zn2+,carrier,5,acceptor on 4+ sites
+La,cation,3,none,0,0.5-3,5,La(NO3)3,1,3,large cation: acceptor on Ti4+ / donor on Zn2+; modifies surface basicity,carrier,5,large cation: acceptor / donor by site; surface basicity
+Bi,cation,3,midgap,0,0.5-3,5,Bi(NO3)3,1,2,acceptor on Ti4+ / Sn4+; isovalent on Fe3+ / In3+ (6s2 lone-pair raises VB),shallow trap,3,Bi3+/Bi(3+x)+ trap; 6s2 lone pair lifts the VB
+Fe,cation,3,midgap,0,0.2-2,3,Fe(NO3)3,1,1,acceptor on Ti4+ / Sn4+; isovalent on Bi3+ / In3+; mid-gap states (recombination above ~1 at%),shallow trap,0.5,Fe3+/Fe2+ and Fe4+/Fe3+ shallow traps separate charge at ~0.1-0.5 at.%; above ~1 at.% a recombination centre
+Cr,cation,3,midgap,0,0.2-2,3,Cr(NO3)3 (avoid Cr6+),3,1,acceptor on Ti4+; visible response; keep as Cr3+ (Cr6+ is toxic),shallow trap,0.5,Cr3+/Cr4+ traps; deep levels: recombination centre above ~0.5 at.%
+Mn,cation,3,midgap,0,0.2-2,3,Mn(OAc)2 / Mn(NO3)2,2,1,acceptor on Ti4+ / Sn4+; mid-gap states,shallow trap,1,Mn2+/Mn3+/Mn4+ traps; centre above ~1 at.%
+Co,cation,2,midgap,0,0.2-2,3,Co(NO3)2,3,3,acceptor on Ti4+ / Fe3+; p-type; OER-active sites,hole sink,1,Co2+/Co3+ hole trap / OER site; centre above ~1 at.%
+Ni,cation,2,midgap,0,0.2-2,3,Ni(NO3)2,3,2,acceptor on Ti4+ / Fe3+; p-type; reduces recombination at low loading,hole sink,1,Ni2+/Ni3+ hole trap / OER site; low loading reduces recombination
+Cu,cation,2,midgap,0,0.2-2,3,Cu(NO3)2 / CuCl2,2,1,acceptor on Ti4+ / Fe3+; isovalent on Zn2+; mid-gap states,electron trap,1,Cu2+/Cu+ electron trap (and O2 reduction); centre above ~1 at.%
+Zn,cation,2,none,0,1-5,10,Zn(NO3)2 / Zn(OAc)2,1,1,acceptor on Ti4+ / Fe3+ / Bi3+ / In3+ sites (p-type); isovalent on Mg / Cd sites,carrier,10,acceptor on 3+/4+ sites (p-type)
+Mg,cation,2,widen,0,1-10,20,Mg(NO3)2,1,1,isovalent on Zn2+ (widens gap; raises CB); acceptor on trivalent sites,none,20,isovalent on 2+ sites: no carrier effect; acceptor on 3+ sites
+Ca,cation,2,none,0,1-5,10,Ca(NO3)2,1,1,large acceptor on Y3+ / La3+ / Bi3+ sites; isovalent on Sr2+ / Ba2+,carrier,10,acceptor on 3+ sites
+Sr,cation,2,none,0,1-5,10,Sr(NO3)2,1,1,large cation: isovalent on Ca2+ / Ba2+; acceptor on La3+ / Bi3+,carrier,10,acceptor on 3+ sites
+Ba,cation,2,none,0,1-5,10,Ba(NO3)2,3,1,large cation: isovalent on Sr2+; acceptor on La3+ / Bi3+,carrier,10,acceptor on 3+ sites
+Cd,cation,2,narrow,0,1-10,20,Cd(NO3)2,5,2,isovalent on Zn2+ narrows the gap - TOXIC (avoid),none,20,isovalent; toxic
+Li,cation,1,none,0,0.5-3,5,LiNO3 / LiOH,1,3,acceptor on Zn2+ / Ti4+ sites (p-type ZnO attempts); interstitial Li+ acts as donor,carrier,5,acceptor on 2+/4+ sites; interstitial Li+ is a donor
+Na,cation,1,none,0,0.5-3,5,NaNO3,1,1,acceptor on 2+/3+ sites; alkali intercalation n-type in layered hosts,carrier,5,acceptor on 2+/3+ sites
+K,cation,1,none,0,0.5-5,10,KNO3 / KCl,1,1,acceptor on 2+/3+ sites; K+ intercalation raises E_F in g-C3N4,carrier,5,acceptor on 2+/3+ sites; K+ between g-C3N4 layers is an n-type donor
+Ag,cation,1,midgap,0,0.2-2,3,AgNO3,2,4,acceptor on Zn2+ / Ti4+ sites; also forms plasmonic Ag0 clusters,electron sink,2,Ag0 / Ag+ clusters: Schottky electron sink (also LSPR); centre above ~2 at.%
+Pt,cation,4,midgap,0,0.05-0.5,1,H2PtCl6,1,5,single-atom dopant/co-catalyst; costly,electron sink,0.5,Pt single atoms / clusters: strongest electron sink and H2 site; keep below 0.5 at.%
+Ru,cation,4,midgap,0,0.1-1,2,RuCl3,1,5,isovalent on Ti4+ / Sn4+; OER co-catalyst; costly,electron sink,1,Ru species: electron sink / OER site
+Ir,cation,4,midgap,0,0.1-1,2,IrCl3,1,5,isovalent on Ti4+ / Sn4+; OER co-catalyst; costly,hole sink,1,IrOx-type hole sink / OER site
+Re,cation,4,none,0,0.5-3,5,NH4ReO4,1,5,donor on Mo4+/W4+ in TMDs (n-type); costly,carrier,3,donor on 4+ sites (TMDs)
+Eu,cation,3,midgap,0,0.2-2,3,Eu(NO3)3,1,4,4f levels; up-conversion / energy-transfer routes,redox shuttle,1,Eu3+/Eu2+ electron trap and energy transfer
+Er,cation,3,midgap,0,0.2-2,3,Er(NO3)3,1,4,up-conversion (NIR to visible) co-dopant with Yb,none,1,up-conversion: no direct recombination effect
+N,anion,-3,narrow,0.4,1-5,8,urea / NH3 anneal 500-600 C / NH4Cl,1,1,N2p states raise the VB: red-shift but weaker oxidation power; acceptor-like (p-type),anion states,3,"N2p states trap holes; localised states recombine carriers unless compensated by a donor cation (Nb, Ta, W, Mo)"
+S,anion,-2,narrow,0.35,1-5,8,thiourea / Na2S,1,1,S3p raises the VB: red-shift; isovalent,anion states,3,"S3p states: localised, can add recombination; delocalised in sulfide hosts"
+C,anion,-4,narrow,0.3,1-5,8,glucose / urea / carbon black,1,1,C2p states raise the VB; surface carbon also helps charge transfer,anion states,3,C2p / carbon: states can recombine; surface carbon also improves electron transfer
+F,anion,-1,none,0,1-5,10,NH4F / NaF / HF (careful),2,1,donor (n-type; Ti3+ formation); surface fluorination changes facets,surface state,5,F- creates Ti3+ shallow traps and passivates surface states
+P,anion,-3,narrow,0.25,1-5,8,NaH2PO2 / (NH4)2HPO4,1,1,P replaces O or C/N: n-type in g-C3N4 with red-shift; acceptor in oxides,anion states,3,"P replaces C/N in g-C3N4: n-type, improves separation; in oxides an acceptor with localised states"
+B,anion,-3,narrow,0.25,1-5,8,H3BO3 / NaBH4,1,1,interstitial / substitutional boron: narrows gap,anion states,3,B states can trap carriers; boron-carbon-nitride hosts separate charge better
+I,anion,-1,narrow,0.25,1-5,8,KI / HIO3 / NH4I,2,2,I5p states raise the VB (as in BiOI-type hosts),anion states,3,I5p states raise the VB
+Se,anion,-2,narrow,0.2,1-10,30,Se powder / Na2SeO3,3,2,isovalent on S2- (alloy) raises the VB: narrows the gap,anion states,5,isovalent alloy: raises the VB
+Cl,anion,-1,none,0,1-5,10,NH4Cl / HCl,1,1,donor-like on O2- sites; surface Cl- effects,surface state,5,Cl- passivates surface states; donor-like
+O,anion,-2,widen,0,1-10,30,partial oxidation / O2 anneal,1,1,isovalent on S2- / N3- sites (widens the gap),none,30,isovalent: no recombination effect

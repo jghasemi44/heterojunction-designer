@@ -1,0 +1,4 @@
+# Curated, referenced heterojunctions. Columns: members (formulas joined by | or +), kind (experimental / theory), doi, note.
+# This shipped file is intentionally empty: no entry is added without a DOI that has been checked. Add your own rows to
+# known_heterojunctions.csv in the data folder (see `hjd reported --paths`) and they appear as "curated: experimental".
+members,kind,doi,note

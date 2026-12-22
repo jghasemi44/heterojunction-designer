@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heterojunction Designer</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css">
+</head>
+<body>
+  <div id="root">
+    <p style="font-family: sans-serif; padding: 2rem">Loading Python in your browser. The first visit downloads about
+    40 MB and can take several minutes on a slow connection.</p>
+  </div>
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    mount({
+  "entrypoint": "streamlit_app.py",
+  "files": {
+    "streamlit_app.py": {
+      "url": "./app/streamlit_app.py"
+    },
+    "webdata.py": {
+      "url": "./app/webdata.py"
+    },
+    "app_pages/about_page.py": {
+      "url": "./app/app_pages/about_page.py"
+    },
+    "app_pages/benchmark_page.py": {
+      "url": "./app/app_pages/benchmark_page.py"
+    },
+    "app_pages/partners_page.py": {
+      "url": "./app/app_pages/partners_page.py"
+    },
+    "heterojunction_designer/__init__.py": {
+      "url": "./app/heterojunction_designer/__init__.py"
+    },
+    "heterojunction_designer/advisor.py": {
+      "url": "./app/heterojunction_designer/advisor.py"
+    },
+    "heterojunction_designer/benchmark.py": {
+      "url": "./app/heterojunction_designer/benchmark.py"
+    },
+    "heterojunction_designer/doping.py": {
+      "url": "./app/heterojunction_designer/doping.py"
+    },
+    "heterojunction_designer/fetch.py": {
+      "url": "./app/heterojunction_designer/fetch.py"
+    },
+    "heterojunction_designer/literature.py": {
+      "url": "./app/heterojunction_designer/literature.py"
+    },
+    "heterojunction_designer/materials.py": {
+      "url": "./app/heterojunction_designer/materials.py"
+    },
+    "heterojunction_designer/mechanism.py": {
+      "url": "./app/heterojunction_designer/mechanism.py"
+    },
+    "heterojunction_designer/partners.py": {
+      "url": "./app/heterojunction_designer/partners.py"
+    },
+    "heterojunction_designer/physics.py": {
+      "url": "./app/heterojunction_designer/physics.py"
+    },
+    "heterojunction_designer/plasmonics.py": {
+      "url": "./app/heterojunction_designer/plasmonics.py"
+    },
+    "heterojunction_designer/plotting.py": {
+      "url": "./app/heterojunction_designer/plotting.py"
+    },
+    "heterojunction_designer/practicality.py": {
+      "url": "./app/heterojunction_designer/practicality.py"
+    },
+    "heterojunction_designer/reported.py": {
+      "url": "./app/heterojunction_designer/reported.py"
+    },
+    "heterojunction_designer/screening.py": {
+      "url": "./app/heterojunction_designer/screening.py"
+    },
+    "heterojunction_designer/store.py": {
+      "url": "./app/heterojunction_designer/store.py"
+    },
+    "heterojunction_designer/structures.py": {
+      "url": "./app/heterojunction_designer/structures.py"
+    },
+    "heterojunction_designer/targets.py": {
+      "url": "./app/heterojunction_designer/targets.py"
+    },
+    "heterojunction_designer/vacancies.py": {
+      "url": "./app/heterojunction_designer/vacancies.py"
+    },
+    "heterojunction_designer/data/__init__.py": {
+      "url": "./app/heterojunction_designer/data/__init__.py"
+    },
+    "heterojunction_designer/data/benchmark_pairs.csv": {
+      "url": "./app/heterojunction_designer/data/benchmark_pairs.csv"
+    },
+    "heterojunction_designer/data/dopants.csv": {
+      "url": "./app/heterojunction_designer/data/dopants.csv"
+    },
+    "heterojunction_designer/data/known_heterojunctions.csv": {
+      "url": "./app/heterojunction_designer/data/known_heterojunctions.csv"
+    },
+    "heterojunction_designer/data/materials.csv": {
+      "url": "./app/heterojunction_designer/data/materials.csv"
+    },
+    "heterojunction_designer/data/structures.csv": {
+      "url": "./app/heterojunction_designer/data/structures.csv"
+    },
+    "LICENSE.txt": {
+      "url": "./app/LICENSE.txt"
+    },
+    "benchmark_web.json": {
+      "url": "./app/benchmark_web.json"
+    }
+  },
+  "requirements": [
+    "matplotlib"
+  ],
+  "streamlitConfig": {
+    "client.toolbarMode": "minimal",
+    "browser.gatherUsageStats": false
+  }
+}, document.getElementById("root"));
+  </script>
+</body>
+</html>
